@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weatherly Farmer</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="appTitle">🌱 Weatherly — Agri Advisory</h1>
+      <p id="tagline" class="tag">Localized weather + seasonal farming tips</p>
+
+      <!-- Language Selector -->
+      <label for="language" class="lang-label">🌐 Language: </label>
+      <select id="language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="as">অসমীয়া</option>
+      </select>
+    </header>
+
+    <main>
+      <section class="search">
+        <input id="city" type="text" placeholder="Enter village / city / district"/>
+        <button id="searchBtn"><i class="fas fa-search"></i> Check</button>
+      </section>
+
+      <section id="weather" class="card hidden" aria-live="polite">
+        <h2 id="cityName"></h2>
+        <div class="grid">
+          <div class="stat"><div class="label">Temperature</div><div id="temperature" class="value"></div></div>
+          <div class="stat"><div class="label">Condition</div><div id="description" class="value"></div></div>
+          <div class="stat"><div class="label">Wind</div><div id="wind" class="value"></div></div>
+          <div class="stat"><div class="label">Humidity</div><div id="humidity" class="value"></div></div>
+        </div>
+
+        <div class="advice-box">
+          <h3>Expert Advice</h3>
+          <pre id="farmerAdvice" class="advice"></pre>
+        </div>
+      </section>
+
+      <section id="notes" class="card small">
+        <h4>Notes</h4>
+        <ul>
+          <li>Advice is automated and indicative. Cross-check with local extension officers for critical decisions.</li>
+          <li>Powered by free Open-Meteo weather API (no API key required).</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <small>Built with ❤️ for farmers — Weatherly</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Register Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(err => console.error("SW registration failed:", err));
+    }
+  </script>
+</body>
+</html>
